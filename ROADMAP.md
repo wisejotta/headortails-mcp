@@ -2,10 +2,174 @@
 
 This roadmap converts the repository's MVP into a secure, reliable, observable, and release-ready MCP gateway. It is the planning source for implementation work and should be kept synchronized with `PROGRESS.md` and GitHub issues.
 
-**Repository:** `wisejotta/headortails-mcp`  
+**Repository:** [wisejotta/headortails-mcp](https://github.com/wisejotta/headortails-mcp)  
 **Current phase:** Phase 1 — Secure foundation  
 **Last reviewed:** 2026-12-05  
 **Branch:** `docs/roadmap-progress`
+
+## How to follow this roadmap
+
+Use this section to turn the plan into maintained implementation work.
+
+### 1. Merge the planning documentation first
+
+1. Open a pull request from `docs/roadmap-progress` to `main`.
+2. Review the roadmap, progress report, architecture, operations, security, and contributing guides together.
+3. Merge only after checking that the documentation matches the repository's actual state.
+4. Link the merged documentation from `README.md` so it is discoverable from the default branch.
+
+The documentation branch is planning evidence, not completed application implementation.
+
+### 2. Convert the roadmap into issues
+
+Create one issue for each scoped deliverable. Prefer deliverables with an explicit roadmap ID, such as `R1.1` or `R1.2`, rather than creating one issue for an entire phase.
+
+Each issue should include:
+
+- One roadmap ID.
+- `P0`, `P1`, or `P2` priority.
+- The scope and out-of-scope behavior.
+- Acceptance criteria copied or linked from this roadmap.
+- Dependencies and required tests.
+- Documentation that must change.
+- A rollback or failure-impact statement.
+
+Use the issue template at the end of this document.
+
+### 3. Use GitHub Projects for status
+
+If a project board is enabled, map each roadmap issue to this workflow:
+
+```text
+Backlog → Ready → In progress → In review → Done
+```
+
+Use the board only to track work location; keep status and evidence in the issue and `PROGRESS.md`.
+
+Optional project fields:
+
+| Field | Example |
+|---|---|
+| Roadmap ID | R1.2 |
+| Priority | P0 |
+| Milestone | Secure foundation |
+| Owner | Repository maintainer |
+| Branch | `feat/config-validation` |
+| Pull request | PR URL |
+| Verification | CI run or test command |
+
+### 4. Recommended implementation order
+
+Implement in dependency order:
+
+1. R1.1 configuration validation.
+2. R1.2 constant-time bearer authentication and credential stripping.
+3. R1.3 HTTP/proxy timeout and error boundaries.
+4. R1.4 secret and environment handling.
+5. R2.1 health and readiness separation.
+6. R2.2 child-process supervision.
+7. R2.3 graceful shutdown.
+8. R3 testability, unit/integration tests, and CI.
+9. R4 structured logs, metrics, and deployment documentation.
+10. R5 repository governance and required checks.
+11. R6 release and supply-chain automation.
+
+Do not add process restart behavior, metrics, or deployment automation before the gateway's configuration and authentication behavior has tests.
+
+### 5. Use one focused pull request per deliverable
+
+Create a branch for each issue, for example:
+
+```text
+feat/config-validation
+fix/bearer-authentication
+feat/readiness-endpoint
+feat/mcp-lifecycle-tests
+ci/go-and-docker-checks
+```
+
+Each pull request should:
+
+- Link the roadmap issue.
+- Explain the runtime behavior change.
+- Include unit or integration tests.
+- Update README or operations/security documentation when behavior changes.
+- Include verification commands and CI evidence.
+- Explain rollback or failure impact.
+
+Do not combine unrelated hardening work in one PR.
+
+### 6. Maintain progress after every implementation session
+
+Update [`PROGRESS.md`](PROGRESS.md) after an implementation or review session, even when work is incomplete.
+
+Record:
+
+- Date and branch or pull request.
+- Roadmap IDs touched.
+- Work completed.
+- Tests run and their result.
+- Design decisions.
+- Blockers and required owners.
+- Remaining risks.
+- Next actions.
+
+Use this status-transition rule:
+
+| State | When to use |
+|---|---|
+| `Planned` | No implementation has started |
+| `In progress` | A branch or PR actively implements the item |
+| `Blocked` | External input or a dependency prevents implementation |
+| `Complete` | Work is merged and verified according to the completion rule |
+| `Deferred` | Work is intentionally postponed; document why |
+
+### 7. Do not mark an item complete prematurely
+
+An item is `Complete` only when:
+
+- It is merged to `main` or the repository's approved release branch.
+- Automated tests cover the changed behavior.
+- Documentation reflects the behavior.
+- Verification evidence is available.
+- The issue or project item is closed.
+- The roadmap checkbox and `PROGRESS.md` agree with the merged state.
+
+A pull request being open or a local test passing is not completion.
+
+### 8. Use the progress report as the session index
+
+Keep `PROGRESS.md` as a concise evidence log. It should answer:
+
+- What is complete?
+- What changed since the last session?
+- What evidence proves it?
+- What is blocked or risky?
+- What is the next three-item sequence?
+
+Avoid copying entire PR descriptions into the progress report. Link to the PR or commit and summarize the result.
+
+### 9. Start implementation safely
+
+Before writing application code:
+
+1. Add tests or a fake upstream.
+2. Define environment-variable defaults and failures.
+3. Preserve existing `/healthz` behavior unless a change is intentional.
+4. Keep the loopback MCP listener isolated.
+5. Never log or commit Luno credentials or bearer tokens.
+6. Verify write-operation behavior against Luno API-key permissions.
+
+### 10. Review each completed phase
+
+Before moving to the next phase:
+
+- Confirm acceptance criteria are met.
+- Confirm no known P0 gap was accidentally deferred.
+- Run the documented test and build commands.
+- Update release or deployment documentation.
+- Record the phase review in `PROGRESS.md`.
+- Close or update remaining issues rather than silently carrying boxes forward.
 
 ## Status and priority definitions
 
